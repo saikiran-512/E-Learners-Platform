@@ -98,7 +98,7 @@ class ContentCreateUpdateView(TemplateResponseMixin, View):
         self.module = get_object_or_404(
             Module, id=module_id, course__owner=request.user
         )
-        self.model = self.get_model(self.model_name)
+        self.model = self.get_model(model_name)
         if id:
             self.obj = get_object_or_404(
                 self.model, id=id, owner=request.user
@@ -116,7 +116,7 @@ class ContentCreateUpdateView(TemplateResponseMixin, View):
             self.model,
             instance=self.obj,
             data=request.POST,
-            files=request.FILEs
+            files=request.FILES
         )
         if form.is_valid():
             obj = form.save(commit=False)

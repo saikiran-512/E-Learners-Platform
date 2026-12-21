@@ -45,7 +45,7 @@ urlpatterns = [
     ),
     path(
         'module/<int:module_id>/',
-        views.ManageCourseListView.as_view(),
+        views.ModuleContentListView.as_view(),
         name='module_content_list'
     ),
 ]
